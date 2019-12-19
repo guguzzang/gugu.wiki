@@ -1,5 +1,6 @@
 # Shell script
 
+`
 #!/usr/bin/bash
 
 VPCSHELLPATH="/home/ec2-user/script"
@@ -34,3 +35,36 @@ do
 
 
 done
+`
+
+#  function shell
+`
+#!/usr/bin/bash
+
+# echo & log file add command
+function fecho()
+{
+    echo "${1}"
+    if [ "" != "${LOGFILES}" ]
+        then
+            echo "${1}" >> ${LOGFILES}
+        fi
+}
+# echo & log & shell file add command
+function secho()
+{
+    fecho "${1}"
+        if [ "" != "${SHELLFILE}" ]
+        then
+            echo "${1}" >> ${SHELLFILE}
+        fi
+}
+# pipeline data
+function zecho()
+{
+  while read data
+  do
+      fecho "${data}"
+  done
+}
+`
